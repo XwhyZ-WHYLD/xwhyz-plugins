@@ -21,7 +21,7 @@ Ask Claude: "Check this code before I use it", "Review this AI-generated repo", 
 
 It is static by default: it reads the code and runs nothing. It only queries package registries or runs tests when you allow it.
 
-Requires Python 3.9+. Optional tools it uses if installed: ruff, bandit, detect-secrets, pip-audit, mypy, eslint, tsc.
+Requires Python 3.11 or newer. Optional tools it uses if installed: ruff, bandit, detect-secrets, pip-audit, mypy, eslint, tsc.
 
 ## Licence
 
