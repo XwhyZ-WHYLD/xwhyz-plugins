@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "xwhyz-plugins",
+  "owner": { "name": "XWHYZ" },
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Claude plugins from XWHYZ"
+  },
+  "plugins": [
+    {
+      "name": "ai-code-check",
+      "displayName": "AI Code Check",
+      "source": "./plugins/ai-code-check",
+      "description": "Check AI-written or unknown code before trusting it: invented packages and APIs, leaked secrets, prompt injection, model output reaching a shell, and code slop.",
+      "category": "security",
+      "tags": ["code-review", "security", "ai-generated-code", "supply-chain", "prompt-injection"]
+    }
+  ]
+}

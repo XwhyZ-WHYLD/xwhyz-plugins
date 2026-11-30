@@ -1,0 +1,6 @@
+{
+  "name": "ai-code-check",
+  "version": "1.0.0",
+  "description": "Check AI-written or unknown code before trusting it: invented packages and APIs, leaked secrets, prompt injection, model output reaching a shell, and code slop.",
+  "author": { "name": "XWHYZ" }
+}
