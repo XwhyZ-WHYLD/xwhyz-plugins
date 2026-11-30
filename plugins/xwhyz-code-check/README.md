@@ -1,4 +1,4 @@
-# AI Code Check
+# XWHYZ Code Check
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 ![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-orange)
@@ -39,7 +39,7 @@ In Claude Code:
 
 ```
 /plugin marketplace add XwhyZ-WHYLD/xwhyz-plugins
-/plugin install ai-code-check@xwhyz-plugins
+/plugin install xwhyz-code-check@xwhyz-plugins
 ```
 
 ## Usage

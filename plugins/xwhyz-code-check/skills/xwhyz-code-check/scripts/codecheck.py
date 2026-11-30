@@ -427,7 +427,7 @@ def stage_lint(r):
                 except (ValueError, KeyError):
                     r.stage("lint", "ruff", "failed", "could not read ruff output")
         else:
-            r.stage("lint", "ruff", "not_installed", "pip install ruff")
+            r.stage("lint", "ruff", "not_installed", "see the ruff install guide")
 
         if tool("bandit"):
             rc, out, err = run_cmd(["bandit", "-r", "-q", "-f", "json", "-s", "B101,B110,B112,B311,B404,B603,B607", r.root], 120)
@@ -445,7 +445,7 @@ def stage_lint(r):
             except ValueError:
                 r.stage("lint", "bandit", "failed", (err or out)[:120])
         else:
-            r.stage("lint", "bandit", "not_installed", "pip install bandit")
+            r.stage("lint", "bandit", "not_installed", "see the bandit install guide")
 
         if tool("mypy") and r.opts.get("types") and r.opts.get("execute"):
             rc, out, err = run_cmd(["mypy", "--ignore-missing-imports", "--no-error-summary", "--show-error-codes", "--no-color-output",
@@ -467,7 +467,7 @@ def stage_lint(r):
                   ("eslint.config.js", "eslint.config.mjs", "eslint.config.cjs", "eslint.config.ts", ".eslintrc", ".eslintrc.js",
                    ".eslintrc.json", ".eslintrc.cjs", ".eslintrc.yml", ".eslintrc.yaml"))
         if not tool("eslint"):
-            r.stage("lint", "eslint", "not_installed", "npm install -g eslint")
+            r.stage("lint", "eslint", "not_installed", "see the ESLint install guide")
         elif not cfg:
             r.stage("lint", "eslint", "skipped", "no ESLint config in the project; JS and TS not linted")
         elif not r.opts.get("execute"):
@@ -836,7 +836,7 @@ def stage_deps(r):
             except ValueError:
                 r.stage("deps", "pip-audit", "failed", (err or out)[:120])
         elif reqs:
-            r.stage("deps", "pip-audit", "not_installed", "pip install pip-audit")
+            r.stage("deps", "pip-audit", "not_installed", "see the pip-audit install guide")
         lock = os.path.join(r.root, "package-lock.json")
         if os.path.exists(lock) and tool("npm"):
             rc, out, err = run_cmd(["npm", "audit", "--json", "--package-lock-only"], 180, cwd=r.root)
@@ -904,7 +904,7 @@ def stage_secrets(r):
         except ValueError:
             r.stage("secrets", "built-in patterns", "ran", f"{n} findings; detect-secrets output unreadable", n)
     else:
-        r.stage("secrets", "built-in patterns", "ran", f"{n} findings; detect-secrets not installed (pip install detect-secrets)", n)
+        r.stage("secrets", "built-in patterns", "ran", f"{n} findings; detect-secrets not installed (see its install guide)", n)
 
 
 # ----------------------------------------------------------------------------- stage: llm and injection sinks (Python flow)
@@ -1417,7 +1417,9 @@ def stage_tests(r):
         return
     if has_py_tests:
         if tool("pytest"):
-            env = dict(os.environ, PYTHONPATH=r.root + os.pathsep + os.environ.get("PYTHONPATH", ""))
+            # Untrusted tests get a minimal environment: no tokens or keys from the user's shell.
+            env = {k: os.environ[k] for k in ("PATH", "SYSTEMROOT", "TEMP", "TMP", "LANG") if k in os.environ}
+            env["PYTHONPATH"] = r.root
             rc, out, err = run_cmd(["pytest", "-x", "-q", "--no-header", "-p", "no:cacheprovider"], 240, cwd=r.root, env=env)
             tail = ([x for x in (out + err).strip().split("\n") if x.strip()] or ["no output"])[-1]
             if rc == 0:
@@ -1428,7 +1430,7 @@ def stage_tests(r):
                 r.add("HIGH", "T001", "(project)", None, "pytest: " + tail, "tool")
                 r.stage("tests", "pytest", "ran", tail, 0)
         else:
-            r.stage("tests", "pytest", "not_installed", "pip install pytest")
+            r.stage("tests", "pytest", "not_installed", "see the pytest install guide")
     if npm_test and os.path.isdir(os.path.join(r.root, "node_modules")) and tool("npm"):
         rc, out, err = run_cmd(["npm", "test", "--silent"], 240, cwd=r.root)
         if rc == 0:

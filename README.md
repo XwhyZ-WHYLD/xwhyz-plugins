@@ -8,7 +8,7 @@ Claude Code plugins published by [XWHYZ](https://github.com/XwhyZ-WHYLD).
 
 | Plugin | Category | Description |
 |---|---|---|
-| [ai-code-check](plugins/ai-code-check) | Security | Checks AI-written or unfamiliar code before you trust it: invented packages and APIs, leaked secrets, prompt injection, model output reaching a shell or database, and unfinished code. Returns a Pass, Pass with conditions or Fail verdict and lists what it could not check. |
+| [xwhyz-code-check](plugins/xwhyz-code-check) | Security | Checks AI-written or unfamiliar code before you trust it: invented packages and APIs, leaked secrets, prompt injection, model output reaching a shell or database, and unfinished code. Returns a Pass, Pass with conditions or Fail verdict and lists what it could not check. |
 
 ## Installation
 
@@ -16,7 +16,7 @@ Add this marketplace in Claude Code, then install a plugin from it:
 
 ```
 /plugin marketplace add XwhyZ-WHYLD/xwhyz-plugins
-/plugin install ai-code-check@xwhyz-plugins
+/plugin install xwhyz-code-check@xwhyz-plugins
 ```
 
 See each plugin's README for usage, requirements and limitations.

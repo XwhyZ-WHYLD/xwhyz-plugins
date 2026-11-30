@@ -1,5 +1,5 @@
 ---
-name: ai-code-check
+name: xwhyz-code-check
 description: Check AI-written or unknown code before trusting it. Compiles, lints, finds invented imports and APIs, secrets, prompt injection, model output reaching eval or shell, planted instructions, hidden characters and code slop. Use for code review, AI-generated code, hallucinated packages. Not for reviewing prose or whole-agent design.
 ---
 
